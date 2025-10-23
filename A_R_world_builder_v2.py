@@ -9,7 +9,7 @@ os.makedirs(DATA_FOLDER, exist_ok=True)
 st.set_page_config(page_title="A.R. Worldbuilder V2", layout="centered")
 
 st.title("🌍 A.R. Worldbuilder V2")
-st.markdown("Create and manage your story worlds on the go. Now with save/load support.")
+st.markdown("Create and manage your story worlds on the go. Now with save/load and delete support.")
 
 # Load all existing worlds
 def list_worlds():
@@ -68,10 +68,18 @@ if "current_world" in st.session_state:
     # Display all elements
     if st.session_state.world_elements:
         st.markdown("## 🗂️ Elements")
-        for e in st.session_state.world_elements:
+        for i, e in enumerate(st.session_state.world_elements):
             st.markdown(f"""### {e['name']}  
 **Type:** {e['type']}""")
             st.markdown(e['description'])
+
+            col1, col2 = st.columns([6,1])
+            with col2:
+                if st.button("🗑️", key=f"del_{i}"):
+                    st.session_state.world_elements.pop(i)
+                    save_world_data(st.session_state.current_world, st.session_state.world_elements)
+                    st.experimental_rerun()
+
             st.markdown("---")
 
     # Save manually
